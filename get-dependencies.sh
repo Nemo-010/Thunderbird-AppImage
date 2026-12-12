@@ -6,24 +6,29 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-# pacman -Syu --noconfirm PACKAGESHERE
+pacman -Syu --noconfirm libcanberra
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
-get-debloated-pkgs --add-common --prefer-nano
+get-debloated-pkgs --add-common --prefer-nano ffmpeg-mini
 
-# Comment this out if you need an AUR package
-#make-aur-package PACKAGENAME
+echo "Downloading Thunderbird..."
+echo "---------------------------------------------------------------"
+# Mozilla only builds Thunderbird binaries for x86_64
+if [ "$ARCH" != x86_64 ]; then
+	echo "ERROR: There are no upstream Thunderbird binaries for $ARCH!"
+	exit 1
+fi
 
-# If the application needs to be manually built that has to be done down here
+TARBALL_LINK=$(curl -sI "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=linux64&lang=en-US" | grep -i '^location:' | awk '{print $2}' | tr -d '\r')
 
-# if you also have to make nightly releases check for DEVEL_RELEASE = 1
-#
-# if [ "${DEVEL_RELEASE-}" = 1 ]; then
-# 	nightly build steps
-# else
-# 	regular build steps
-# fi
+wget --retry-connrefused --tries=30 "$TARBALL_LINK" -O ./"${TARBALL_LINK##*/}"
 
-# Note that when building manually, you want to output the version of the
-# application to a ~/version file and remove VERSION from make-appimage.sh
+mkdir -p ./AppDir/bin
+tar -xf ./"${TARBALL_LINK##*/}"
+mv -v ./thunderbird/* ./AppDir/bin
+
+# the tarball ships no vendor prefs of its own
+install -Dm644 ./vendor.js ./AppDir/bin/defaults/preferences/vendor.js
+
+echo "$TARBALL_LINK" | grep -oP 'releases/\K[^/]+(?=/linux)' > ~/version
