@@ -1,19 +1,20 @@
 <div align="center">
 
-# TEMPLATE-AppImage 🐧
+# Thunderbird-AppImage 🐧
 
-[![GitHub Downloads](https://img.shields.io/github/downloads/pkgforge-dev/TEMPLATE-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
-[![CI Build Status](https://github.com/pkgforge-dev/TEMPLATE-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
-[![Latest Stable Release](https://img.shields.io/github/v/release/pkgforge-dev/TEMPLATE-AppImage)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
+[![GitHub Downloads](https://img.shields.io/github/downloads/pkgforge-dev/Thunderbird-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/pkgforge-dev/Thunderbird-AppImage/releases/latest)
+[![CI Build Status](https://github.com/pkgforge-dev/Thunderbird-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/pkgforge-dev/Thunderbird-AppImage/releases/latest)
+[![AnyLinux](https://img.shields.io/badge/AnyLinux-compatible-green?logo=linux&logoColor=white)](https://pkgforge-dev.github.io/Anylinux-AppImages/)
+[![Latest Stable Release](https://img.shields.io/github/v/release/pkgforge-dev/Thunderbird-AppImage?display_name=release)](https://github.com/pkgforge-dev/Thunderbird-AppImage/releases/latest)
 
 <p align="center">
-  <img src="https://github.com/pkgforge-dev.png" width="128" />
+  <img src="https://raw.githubusercontent.com/mozilla/releases-comm-central/master/mail/branding/thunderbird/default128.png" width="128" alt="Thunderbird Logo" />
 </p>
 
 
-| Latest Stable Release | Upstream URL |
-| :---: | :---: |
-| [Click here](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest) | [Click here](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| Architecture | Stable | Upstream URL |
+| :---: | :---: | :---: |
+| x86_64 (64-bit Intel/AMD) | [Download](https://github.com/pkgforge-dev/Thunderbird-AppImage/releases/latest) | [Click here](https://www.thunderbird.net) |
 
 </div>
 
