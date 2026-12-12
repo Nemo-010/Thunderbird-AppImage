@@ -6,24 +6,27 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-# pacman -Syu --noconfirm PACKAGESHERE
+pacman -Syu --noconfirm libcanberra
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
-get-debloated-pkgs --add-common --prefer-nano
+get-debloated-pkgs --add-common --prefer-nano ffmpeg-mini
 
-# Comment this out if you need an AUR package
-#make-aur-package PACKAGENAME
+echo "Downloading Thunderbird..."
+echo "---------------------------------------------------------------"
+TARBALL_LINK=$(curl -sI "https://download.mozilla.org/?product=thunderbird-latest-ssl&os=linux64&lang=en-US" | grep -i '^location:' | awk '{print $2}' | tr -d '\r')
 
-# If the application needs to be manually built that has to be done down here
+wget --retry-connrefused --tries=30 "$TARBALL_LINK" -O ./"${TARBALL_LINK##*/}"
 
-# if you also have to make nightly releases check for DEVEL_RELEASE = 1
-#
-# if [ "${DEVEL_RELEASE-}" = 1 ]; then
-# 	nightly build steps
-# else
-# 	regular build steps
-# fi
+mkdir -p ./AppDir/bin
+tar -xf ./"${TARBALL_LINK##*/}"
+mv -v ./thunderbird/* ./AppDir/bin
 
-# Note that when building manually, you want to output the version of the
-# application to a ~/version file and remove VERSION from make-appimage.sh
+# the tarball ships no desktop entry of its own
+wget --retry-connrefused --tries=30 -O ./AppDir/thunderbird.desktop \
+	"https://gitlab.archlinux.org/archlinux/packaging/packages/thunderbird/-/raw/main/org.mozilla.Thunderbird.desktop"
+
+install -m644 ./AppDir/bin/chrome/icons/default/default256.png ./AppDir/thunderbird.png
+install -Dm644 ./vendor.js ./AppDir/bin/defaults/preferences/vendor.js
+
+echo "$TARBALL_LINK" | grep -oP 'releases/\K[^/]+(?=/linux)' > ~/version
